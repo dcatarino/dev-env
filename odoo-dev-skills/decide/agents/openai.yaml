@@ -1,0 +1,7 @@
+interface:
+  display_name: "Decide and reply"
+  short_description: "Turn a customer message into a verdict per point, one recommendation and a reply to send"
+  default_prompt: "Use $decide on <360 link, message ID or pasted message>."
+
+policy:
+  allow_implicit_invocation: true

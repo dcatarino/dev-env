@@ -296,8 +296,8 @@ tokens, and personal contact details must never be written there — see
 - `odoo-agent.md` — shared Odoo instructions installed for Claude and Codex.
 - `<category>/<skill-name>/SKILL.md` — reusable agent skills.
 
-Current skills (`odoo-dev-skills/`): `dr`, `development-request`, `followup`, `odoo-commit`,
-`odoo-staging-branch`, `odoo-pr`, `odoo-ship`, `odoo-integrations`,
+Current skills (`odoo-dev-skills/`): `dr`, `development-request`, `decide`, `followup`,
+`odoo-commit`, `odoo-staging-branch`, `odoo-pr`, `odoo-ship`, `odoo-integrations`,
 `run-odoo-tests`, `test-odoo-ui`. `development-request` produces
 evidence-backed implementation plans with confirmed ownership, observable
 slices, and explicitly gated test execution. `odoo-ship` ships a committed
@@ -305,7 +305,10 @@ change to `<version>` and `<version>-staging` in one script run (PRs, staging
 cherry-pick with the manifest-version conflict resolved, `/run-tests`, `/check-security`) and
 watches the CI run in the background; with `--merge-staging` (the default for a
 customer repository) it squash-merges the staging PR once everything passed,
-with `--merge` both PRs, and it ends with a consultant handoff. `followup`
+with `--merge` both PRs, and it ends with a consultant handoff. `decide`
+(`/decide <link or pasted text>`) turns a customer message into a verdict per
+point, one recommendation and a reply, and keeps the customer's decisions in
+one log. `followup`
 writes one short message to a customer, consultant or colleague about a ticket
 and saves it in the ticket's notes folder. `dr`
 (`/dr <id> [plan|ship] [merge]`) runs the whole development-request loop on top

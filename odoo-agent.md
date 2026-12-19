@@ -66,6 +66,7 @@ the action is requested.
 | Run Odoo unit tests in a Codespace | `run-odoo-tests` — the user normally runs these |
 | End-to-end UI verification | `test-odoo-ui` |
 | Read a live 360ERP request | `development-request` |
+| Decide what to answer to a customer's message, request or feedback list | `decide` — a verdict per point, one recommendation, a draft reply |
 | Write a message to a customer, consultant or colleague | `followup` — one short message, saved in the ticket's notes |
 | Run a whole development request: `/dr <id> [plan\|ship] [merge]` | `dr` — read, task worktree, implement, test, ship, handoff |
 
@@ -114,8 +115,9 @@ tell a customer, or for a message, estimate, mapping or test guide.
   time. They never write code: build with `/dr` and the skills above.
   Where they are missing (second account, Codex, Hermes), do the same reading
   with `development-request` and the repositories.
-- **Messages** to a customer, consultant or colleague follow the `followup`
-  skill.
+- **What to answer** to a customer's message or feedback list: the `decide`
+  skill. **Messages** to a customer, consultant or colleague follow the
+  `followup` skill.
 - **Data only the user can reach** (Odoo.sh logs, a production database, the
   customer's mailbox): ask once, with the exact retrieval. Per item: where
   (menu path with filter, model and domain, or the SQL), what to bring back,
@@ -134,7 +136,10 @@ workspace's "Ticket notes" section names the folder, and
 Read `brief.md` before working on that record. Update it when a decision is
 made, before a long step, and when you stop, so a new session on any account
 or harness continues from it instead of from a pasted summary. Put files the
-customer sent and files you make for them in the same folder. It holds names
+customer sent and files you make for them in the same folder. What the customer
+decided across records is in `decisions.md`, next to the record folders: read
+it before you propose or build something, and say so when a request goes
+against it. The `decide` skill adds to it. These notes hold names
 and roles, never credentials, contact details or exports of customer data.
 
 ## Browser verification

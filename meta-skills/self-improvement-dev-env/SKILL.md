@@ -1,7 +1,7 @@
 ---
 name: self-improvement-dev-env
-description: Manual-only skill (invoke with /self-improvement-dev-env) that improves the dev-env repo based on recent agent sessions. Covers mining auto-memory and Claude session transcripts for recurring errors and corrections, deciding what belongs in the always-loaded prompt vs a skill vs an on-demand reference, the editing conventions, and the commit/push/PR workflow specific to the personal dev-env repo (gh auth bypass).
-version: 1.2.1
+description: Manual-only skill (invoke with /self-improvement-dev-env) that improves the dev-env repo based on recent agent sessions. Covers mining auto-memory and Claude session transcripts for recurring errors and corrections, deciding what belongs in the always-loaded prompt vs a skill vs an on-demand reference, the editing conventions, and the commit/push/PR workflow specific to the personal dev-env repo.
+version: 1.3.0
 disable-model-invocation: true
 ---
 
@@ -11,9 +11,9 @@ This skill is never invoked automatically — it runs only when explicitly
 invoked with `/self-improvement-dev-env`.
 
 Improve the dev-env checkout (the shared agent prompts and skills) using
-evidence from recent sessions. The checkout is `/dev-env`, or `~/dev-env` when
-the bootstrap could not create `/dev-env`; `readlink -f ~/.claude/CLAUDE.md`
-shows which. The commands below use `/dev-env`.
+evidence from recent sessions. Run it, and the commands below, from that
+checkout. `<data root>` is 360-work's (`$WORK360_ROOT`, default
+`~/360-workspace-data`).
 
 The three goals, in order:
 
@@ -24,8 +24,8 @@ The three goals, in order:
 
 Auto-memory already captures per-session learnings, but it is local to one
 machine and one project path. This repo is the versioned, shared artifact that
-reaches Claude, Codex, and Cursor across every Codespace — promoting a lesson
-here is what makes it durable.
+360-work imports into every customer environment, for Claude, Codex, Cursor and
+Hermes — promoting a lesson here is what makes it durable.
 
 ## Step 1 — Mine recent evidence
 
@@ -34,7 +34,7 @@ previous self-improvement commit by its message (not just the latest commit,
 which may be unrelated):
 
 ```bash
-git -C /dev-env log --oneline -15
+git log --oneline -15
 ```
 
 If no prior self-improvement commit is identifiable, ask the user which window
@@ -44,9 +44,13 @@ to mine (or default to the last two weeks).
 and is far higher signal than string-matching raw transcripts:
 
 ```bash
-cat ~/.claude/projects/*/memory/MEMORY.md
-grep -l "type: feedback\|type: project" ~/.claude/projects/*/memory/*.md
+cat <data root>/memory/you.md <data root>/memory/global.md
+cat ~/.claude/projects/*/memory/MEMORY.md ~/.claude-2/projects/*/memory/MEMORY.md
+grep -l "type: feedback\|type: project" ~/.claude*/projects/*/memory/*.md
 ```
+
+`<data root>/chief/proposals.md` may already hold skill fixes that the daily
+`360-work review` proposed.
 
 `feedback` entries are corrections the user gave, with the reasoning attached —
 they map almost directly onto guardrails. `project` entries often reveal
@@ -58,8 +62,9 @@ permission denials, wrong paths) usually is not in it. Transcripts are large:
 **never read them fully in the main context**; spawn Explore/general-purpose
 subagents that grep/jq-sample them and return only conclusions.
 
-- `~/.claude/projects/<project>/*.jsonl` — session transcripts, by mtime.
-- `~/.claude/history.jsonl` — raw user prompts.
+- `~/.claude*/projects/<project>/*.jsonl` — session transcripts of both
+  accounts, by mtime.
+- `~/.claude*/history.jsonl` — raw user prompts.
 
 Look for:
 
@@ -77,9 +82,8 @@ it must be generalized (a rule, not an anecdote).
 
 - Read `odoo-agent.md` and every `SKILL.md`; read `CLAUDE.md` for the repo's
   editing rules.
-- Check the install wiring: symlinks in `~/.claude/skills/` and
-  `~/.claude/CLAUDE.md` must resolve into `/dev-env`. If not,
-  re-run `bash /dev-env/remote-codespace-setup.sh`.
+- Check what environments run: `git -C <data root>/tooling/dev-env log -1`
+  should match `origin/main`. If not, `360-work skills` updates them.
 
 ## Step 3 — Decide placement
 
@@ -87,7 +91,7 @@ Three tiers, cheapest first. Push everything as far down as it will go.
 
 | Tier | Cost | What belongs there |
 | --- | --- | --- |
-| `odoo-agent.md` | every turn, every session | role, workspace map, short guardrails, the gated-actions table |
+| `odoo-agent.md` | every turn, every session | role, short guardrails, the gated-actions table |
 | `SKILL.md` | on trigger, in full | the decision-shaped part of one workflow |
 | `references/`, `scripts/` | only when opened or run | field lists, long procedures, commands |
 
@@ -126,8 +130,6 @@ adding a skill.
 
 ## Step 5 — Verify
 
-- Re-run `remote-codespace-setup.sh`; confirm every symlink resolves and new
-  skills appear in `~/.claude/skills/`.
 - Read each edited file end-to-end: valid frontmatter, no stray tool markup
   (`grep -rn "</invoke[>]\|</content[>]" --exclude-dir=.git .` must be empty —
   the bracketed pattern keeps the check from matching itself), versions
@@ -144,36 +146,13 @@ apply here:
 - Work on a feature branch off `main`; the PR targets `main`.
 - No CI pipeline — never comment `/run-tests`.
 
-**Push/PR auth**: `dcatarino/dev-env` is a personal repo — follow the
-personal-repos section of the `odoo-pr` skill (bypass the injected read-only
-token with the stored `gh` login; interactive `gh auth login --web` only if
-none exists; never probe credential helpers).
-
-**Leave the feature branch checked out** until the PR merges: the installed
-symlinks point into this checkout, so switching back to `main` before the
-merge would revert the live prompts/skills. After the merge:
-`git checkout main && git pull`, then re-run the installer if skills were
-added or removed.
-
-## Memory persistence
-
-Memory survives Codespace rebuilds: `persist-agent-memory.sh` symlinks
-`~/.claude/projects/*/memory/` into `dev-env/memory/`, so Step 1 can mine memory
-written in earlier Codespaces, not just the current one. The repository is
-private because that directory holds customer facts — never make it public
-again while it tracks memory, and never write credentials or personal contact
-details into a memory file (`memory/README.md` has the rules).
-
-If Step 1 finds no memory at all, check that the store is wired up before
-concluding there was nothing to learn:
-
-```bash
-bash /dev-env/persist-agent-memory.sh
-ls /dev-env/memory/*/
-```
+Push and open the PR with the host's `gh` login (see "Auth model" in the
+`odoo-pr` skill). After the merge, `360-work skills` updates the skills and
+instructions of every environment. A new Odoo skill must first be added to
+360-work-env's `DEFAULT_SKILLS` and its catalogues' `skills.selected`.
 
 ## After finishing
 
 Report: the lessons found (and whether each came from memory or a transcript),
-what changed in which files, the PR URL, and that the live symlinks still
-resolve.
+what changed in which files, the PR URL, and that `360-work skills`
+is to be run after the merge.

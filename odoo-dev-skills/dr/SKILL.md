@@ -51,7 +51,7 @@ the request without reading this session:
 `ready` when the run stops for the user (plan ready, tested and not shipped, or
 PRs open); `merged` after `--merge` merged everything; `failed` with the reason
 when blocked. `needs-decision`, `ready`, `merged` and `failed` notify the user.
-Elsewhere (a Codespace) skip this step; it is never a reason to stop.
+Elsewhere skip this step; it is never a reason to stop.
 
 ## Steps
 
@@ -61,8 +61,8 @@ Elsewhere (a Codespace) skip this step; it is never a reason to stop.
    a small model (Claude: `haiku`) and ask it for the decisions in date order,
    the newest requirement, open questions and quoted evidence. Keep the raw
    thread out of this session.
-2. **Pick the workspace.** In a local 360-work setup, work in the request's
-   own task so other agents on the same customer are never disturbed:
+2. **Pick the workspace.** Work in the request's own task so other agents on
+   the same customer are never disturbed:
    - Already in a task whose `context/task.json` name ends in
      `request-<id>`: use it (the chief's `360-work dr start` created it).
    - Otherwise resolve the preset from the customer environment
@@ -71,7 +71,6 @@ Elsewhere (a Codespace) skip this step; it is never a reason to stop.
      `360-work update <preset>` and
      `360-work task <preset>-request-<id> --env <preset> --primary <role>`,
      and work in that folder. Name the path in your first reply.
-   - In a Codespace, use the checkout `development-request` resolves.
 3. **Branch.** In each repository you change, fetch and start
    `<version>-request-<id>` from `origin/<version>`, where `<version>` is that
    repository's Odoo version (`context/task.json`, or its branches). This is the
@@ -94,9 +93,9 @@ Elsewhere (a Codespace) skip this step; it is never a reason to stop.
    creates the folder and prints its path): the request in two lines,
    decisions and assumptions with who made them, branches, PR URLs, test
    results, test steps for the consultant, open questions, next step. Where
-   there is no ticket-notes folder (a Codespace, an older 360-work), write the
-   same to `context/dr.md` in the task folder. A new session in any harness or
-   account resumes from this file, so update it at each stop.
+   there is no ticket-notes folder (an older 360-work), write the same to
+   `context/dr.md` in the task folder. A new session in any harness or account
+   resumes from this file, so update it at each stop.
 8. **Report and hand off.** Set the final lane state with the PR URLs. Lead
    with the result: PR URLs (or "tested, not shipped — `ship` to open the
    PRs"), what was run and its result, anything not verified. Then the

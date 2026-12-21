@@ -3,7 +3,7 @@
 # and a fake gh. The cases that matter: the first ship opens both PRs and
 # resolves the staging manifest-version conflict, a rerun changes nothing, a
 # follow-up commit reuses the staging branch, a newer commit that reuses a
-# shipped message is still picked, a pick pushed from another Codespace is
+# shipped message is still picked, a pick pushed from another computer is
 # caught up instead of repeated, a diverged local staging branch is refused, a
 # stale staging branch gets the next -N and skips commits a squash-merged
 # staging PR already brought, a real conflict stops the run, --dry-run touches
@@ -211,7 +211,7 @@ out=$(ship 2>&1) || fail "Ship of a repeated message failed: $out"
 remote_file 18.0-staging-request-1 models.py | grep -qx 'line five' \
   || fail 'The repeated-message change is missing on staging.'
 
-# 3c. When another Codespace already pushed the pick, the stale local staging
+# 3c. When another computer already pushed the pick, the stale local staging
 #     branch catches up instead of picking it again.
 printf 'line six\n' >>"$repo/custom/mod_a/models.py"
 git -C "$repo" commit -q -am "[request-1] mod_a:" -m "Add feature six"

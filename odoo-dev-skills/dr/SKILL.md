@@ -1,7 +1,7 @@
 ---
 name: dr
 description: This skill should be used when the user invokes /dr with a 360ERP development request ID or URL, optionally followed by plan, ship or merge — e.g. "/dr 2171", "/dr 2171 plan", "/dr 2171 ship", "/dr https://www.360erp.com/odoo/action-2929/2171 ship merge". It runs the whole ticket loop in one go — read the request and its chatter, work in the request's own task worktree on a `<version>-request-<id>` branch, implement, test, and with ship commit, open the `<version>` and `<version>-staging` PRs, merge the staging one when CI passed and end with the consultant handoff — reporting its progress as a lane the chief agent can see.
-version: 1.1.0
+version: 1.1.1
 ---
 
 # `/dr` — one development request, start to finish
@@ -92,15 +92,16 @@ Elsewhere skip this step; it is never a reason to stop.
    "Ticket notes" in the agent instructions; `360-work ticket request-<id>`
    creates the folder and prints its path): the request in two lines,
    decisions and assumptions with who made them, branches, PR URLs, test
-   results, open questions, next step. Where there is no ticket-notes folder
-   (a Codespace, an older 360-work), write the same to `context/dr.md` in the
-   task folder. A new session in any harness or account resumes from this
-   file, so update it at each stop.
+   results, test steps for the consultant, open questions, next step. Where
+   there is no ticket-notes folder (a Codespace, an older 360-work), write the
+   same to `context/dr.md` in the task folder. A new session in any harness or
+   account resumes from this file, so update it at each stop.
 8. **Report and hand off.** Set the final lane state with the PR URLs. Lead
    with the result: PR URLs (or "tested, not shipped — `ship` to open the
    PRs"), what was run and its result, anything not verified. Then the
-   `odoo-ship` handoff, and without `ship` the consultant message only once
-   the PRs exist.
+   `odoo-ship` handoff, with the consultant message as `followup` describes:
+   one line when the request already says the rest. Without `ship`, write that
+   message only once the PRs exist.
 
 ## Gotchas
 

@@ -1,7 +1,7 @@
 ---
 name: odoo-ship
 description: This skill should be used when the user asks to push a committed change and open its pull requests in a 360ERP Odoo repository — especially the usual pair, e.g. "create a PR to 18.0 and to 18.0-staging", "PR to 20.0 and staging", "push to the open PR and open a new staging PR", optionally with "squash merge when CI passes". One script run pushes the feature branch, opens or reuses its PR, picks or creates the staging branch, cherry-picks (resolving the expected manifest-version conflict), opens the staging PR and posts /run-tests and /check-security; a second script watches the CI run that /run-tests starts in the background, squash-merges the staging PR once everything passed and, when asked, the version PR too. Ends with a handoff for the consultant.
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Ship to `<version>` and `<version>-staging`
@@ -39,8 +39,8 @@ those skills stay the reference for each rule.
    check the `development-request` new-module checklist first: a missing icon
    or README costs a second commit and, after a merge, a new staging PR.
 2. **Write the PR description** to a scratchpad file when a PR will be
-   created: what changed, why, how it was validated, and for new or changed
-   modules the technical names (see "Handoff").
+   created: what changed, why, how it was validated, the test steps, and for
+   new or changed modules the technical names (see "Handoff").
 3. **Ship**, from inside the repository (`--dry-run` prints the plan and
    changes nothing):
 
@@ -116,24 +116,28 @@ handoff.
 ## Handoff
 
 End every ship with a short handoff, so the user does not have to ask for it
-in follow-up turns. Skip a part that does not apply (e.g. no configuration).
+in follow-up turns:
 
-1. **Message for the consultant** — ready to paste, in the user's voice:
-   casual and short (3–6 sentences), plain words, no headings, no bullet
-   walls, no "I've implemented". What changed for the customer, what they
-   must configure, and what to test. Always in English, even when the
-   ticket's chatter is Dutch; never mention AI.
-2. **Configuration** — numbered UI steps (menu path, setting, group to
-   assign) needed before the change is visible.
-3. **Test steps** — 3–6 numbered steps from the simplest scenario to the edge
-   case, each with the expected result, usable by the consultant or by a
-   browser-testing agent.
-4. **Technical names** — for new or changed modules: module names, new
-   fields (`model.field_name`), groups (`module.group_xml_id`), menus and
-   scheduled actions. Also put this list in the PR description.
+1. **Message for the consultant** — write it as the `followup` skill describes
+   for a consultant: one line ("deployed on staging, …") when they need no
+   setup, no decision and nothing beyond what the request already says. Say
+   `Send after:` when staging does not have the change yet.
+2. **Configuration**, only when there is any — numbered UI steps (menu path,
+   setting, group to assign) needed before the change is visible. Say which
+   ones the consultant does; only those are also in the message.
 
-Save the message for the consultant in the ticket's notes folder as
-`messages/<YYYY-MM-DD>-consultant.md` (see "Ticket notes" in the agent
-instructions) and update its `brief.md` with the PRs and the staging state.
+Test steps and technical names are for looking up, so they do not go in the
+message or the reply. Put them in the PR description and in `brief.md`:
+
+- **Test steps** — 3–6 numbered steps from the simplest scenario to the edge
+  case, each with the expected result, usable by the consultant or by a
+  browser-testing agent.
+- **Technical names** — for new or changed modules: module names, new
+  fields (`model.field_name`), groups (`module.group_xml_id`), menus and
+  scheduled actions.
+
+Save the message as `followup` says (`messages/<YYYY-MM-DD>-consultant.md` in
+the ticket's notes folder, see "Ticket notes" in the agent instructions) and
+update its `brief.md` with the PRs and the staging state.
 
 Do not post the message to Odoo or send it anywhere; the user does that.

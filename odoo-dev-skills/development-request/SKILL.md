@@ -1,7 +1,7 @@
 ---
 name: development-request
 description: This skill should be used when the user invokes /development-request, names a 360ERP Odoo development request, helpdesk ticket, or project task by ID or URL, or asks to analyse, plan, implement, test, or review one. It reads the record, its chatter and its customer environment through the connected 360 ERP Odoo MCP, read-only.
-version: 1.5.0
+version: 1.5.1
 ---
 
 # Analyse and implement a development request
@@ -138,8 +138,8 @@ Do not name exact files or methods before repository inspection.
 For code-level planning, implementation, or verification:
 
 1. Resolve the repository and version from the customer environment or explicit
-   user context. In Codespaces, inspect the existing checkout under
-   `/workspaces`; do not clone or choose a similarly named repository blindly.
+   user context. Use the workspace's own checkout of it; do not clone or
+   choose a similarly named repository blindly.
 2. Read repository guidance (`AGENTS.md`, `CLAUDE.md`, `.agents/*.md`, and
    contribution rules) before editing.
 3. Check branch and working-tree state. Do not overwrite unrelated user changes.
@@ -152,7 +152,8 @@ For code-level planning, implementation, or verification:
    approval.
 7. Add or update focused regression coverage where practical, then implement the
    smallest coherent change.
-8. Follow repository validation rules; tests stay gated as usual.
+8. Follow repository validation rules, and run the changed modules' tests with
+   `run-odoo-tests`.
 9. Review the final diff for unrelated changes, secrets, PII, security impact,
    version compatibility, and upgrade consequences.
 10. For a **new module**, complete the checklist below before reporting the
@@ -204,5 +205,4 @@ including code edits and test execution; reading the record is part of planning.
 4. **Repeating secrets or customer contact details.** Strip tokenized URLs and
    unnecessary PII.
 5. **Inspecting the wrong repository or Odoo version.** Resolve the customer
-   environment first — the default Codespace workspace is Odoo 18 regardless of
-   what the customer runs.
+   environment first; local sources do not prove what the customer runs.

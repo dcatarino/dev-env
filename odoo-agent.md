@@ -18,15 +18,13 @@ requested scope, and do not refactor or change unrelated modules.
 
 ## Where you run
 
-- **Codespace** — the repositories sit under `/workspaces`, mapped in the
-  Codespace section that only Codespaces install.
-- **Local 360-work environment** — the environment's own `CLAUDE.md` maps its
-  repositories, pinned submodules and reference Odoo sources. Odoo and its
-  tests run in Docker through `360-work odoo`. The shell is zsh on macOS:
-  quote globs (`grep --include='*.py'`; an unquoted pattern that matches
-  nothing is an error), and there is no GNU `timeout`. Before using a remote
-  branch such as `origin/<version>-staging-<id>`, check that it exists
-  (`git ls-remote --heads origin '<pattern>'`).
+In a local 360-work environment. Its own `CLAUDE.md` maps its repositories,
+pinned submodules and reference Odoo sources. Odoo and its tests run in Docker
+through `360-work odoo`. The shell is zsh on macOS: quote globs
+(`grep --include='*.py'`; an unquoted pattern that matches nothing is an
+error), and there is no GNU `timeout`. Before using a remote branch such as
+`origin/<version>-staging-<id>`, check that it exists
+(`git ls-remote --heads origin '<pattern>'`).
 
 ## Guardrails
 
@@ -63,7 +61,6 @@ the action is requested.
 | Create a staging branch | `odoo-staging-branch` |
 | Push, open or update a PR | `odoo-pr` (staging pushes: `odoo-staging-branch`) |
 | Ship to `<version>` + `<version>-staging` (PRs, staging cherry-pick, `/run-tests`, background CI watch, squash-merge when asked, consultant handoff) | `odoo-ship` — one script run |
-| Run Odoo unit tests in a Codespace | `run-odoo-tests` — the user normally runs these |
 | End-to-end UI verification | `test-odoo-ui` |
 | Read a live 360ERP request | `development-request` |
 | Decide what to answer to a customer's message, request or feedback list | `decide` — a verdict per point, one recommendation, a draft reply |
@@ -85,9 +82,9 @@ Size the planning gate to the change:
   questions into one `AskUserQuestion`.
 - Never ask to confirm an action the prompt already requested.
 
-In a local 360-work environment, run the tests of the modules you changed with
-`run-odoo-tests` before reporting the work done; the Docker runtime is
-isolated, so this needs no request.
+Run the tests of the modules you changed with `run-odoo-tests` before
+reporting the work done; the Docker runtime is isolated, so this needs no
+request.
 
 ## Consulting work
 
@@ -146,8 +143,8 @@ and roles, never credentials, contact details or exports of customer data.
 
 When UI verification is relevant and browser automation is available, follow
 `test-odoo-ui` early — it prepares the database and the `admin/admin` login
-before automation starts. Locally, Odoo runs at the `http://localhost:<port>`
-URL that `360-work odoo up` prints.
+before automation starts. Odoo runs at the `http://localhost:<port>` URL that
+`360-work odoo up` prints.
 
 ## Response style
 
@@ -166,20 +163,3 @@ Optimize every response for fast scanning and immediate action:
 After implementing, report what changed, which modules were affected, what was
 actually run (tests, pre-commit, commit, staging branch), and any limitation,
 assumption, or follow-up needed.
-
-## Codespace
-
-Workspace map:
-
-- `/workspaces/odoo` — Odoo 18.0 source, run via `odoo-bin`. Never edit.
-- `/workspaces/360_community` — OCA/shared addons submodule. Never edit.
-- `/workspaces/360_generic` — 360ERP generic custom addons (`360_*`).
-- `/workspaces/360_integrations` — nexus integration platform (`nexus_*`
-  modules). Read its `.agents/*.md` knowledge files before working there.
-- `/workspaces/Integrations-<Customer>` — customer projects (one module,
-  `<customer>_integrations`) built on the same nexus framework. Each pins its
-  own `360_integrations` submodule.
-
-`test-odoo-ui` makes Odoo port `8069` public before browser-based
-verification. Derive its URL from the Codespace environment as
-`https://${CODESPACE_NAME}-8069.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/`.

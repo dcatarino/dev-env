@@ -1,7 +1,7 @@
 ---
 name: odoo-commit
 description: This skill should be used when committing changes in an Odoo project — e.g. the user explicitly asks to commit, or to "commit ticket-XXXX / task-XXXX". Covers the required ticket/task identifier, the branch check, running pre-commit validation before committing, the exact commit message format (identifier + affected modules + concise description), and the no-co-authors rule.
-version: 1.2.2
+version: 1.2.3
 ---
 
 # Commit Odoo changes
@@ -54,9 +54,9 @@ Notes:
   command's status, and filtering can hide a `Failed` line. Redirect the output
   to a file, check `$?`, then read the file.
 - Run it **once, in the foreground, after the last edit**.
-  `remote-codespace-setup.sh` pre-warms the hook environments, so it normally
-  finishes in under a minute; give the call a long timeout (10 minutes) in
-  case this Codespace's cache is still cold. Don't run it a second time before
+  The first run in a repository builds the hook environments and can take
+  minutes, so give the call a long timeout (10 minutes); later runs normally
+  finish in under a minute. Don't run it a second time before
   committing (e.g. with `--files`): one passing `--all-files` run is enough.
 - pre-commit's formatters (e.g. ruff-format) may **rewrite files**. After it
   runs, re-read any file before editing it again, or the edit will fail with
@@ -70,8 +70,7 @@ If it fails:
 3. Only commit once it passes — unless the user explicitly tells you to commit
    anyway.
 
-Do **not** run Odoo unit tests as part of committing. In a Codespace the user
-runs those manually; in a local 360-work environment they already ran before
+Do **not** run Odoo unit tests as part of committing: they already ran before
 the work was reported (see the `run-odoo-tests` skill).
 
 ## Manifest version

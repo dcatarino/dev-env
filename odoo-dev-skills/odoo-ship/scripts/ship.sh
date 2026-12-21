@@ -173,7 +173,7 @@ if ((!no_staging)); then
     staging=$base_name staging_ref=origin/$version-staging staging_state=new
   else
     # Use whichever of the local and the remote branch is ahead: another
-    # Codespace may have pushed to it.
+    # computer may have pushed to it.
     highest_ref=""
     if [[ -n $(remote_sha "$highest") ]]; then
       git fetch -q origin "$highest"

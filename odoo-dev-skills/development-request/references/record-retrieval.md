@@ -105,6 +105,6 @@ link field on that model is `environment_id`, not `customer_environment_id`.
 this connection. Do not retry them; say what could not be read.
 
 Use the structured environment record to establish the Odoo major version,
-repository, branch context, and hosting type. Do not assume Odoo 18 merely
-because the default Codespace workspace contains Odoo 18 source. If ticket prose
-conflicts with the environment record, report the mismatch.
+repository, branch context, and hosting type. Do not assume a
+version from the local sources. If ticket prose conflicts with the environment
+record, report the mismatch.

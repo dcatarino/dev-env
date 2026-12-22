@@ -1,7 +1,7 @@
 ---
 name: odoo-ship
 description: This skill should be used when the user asks to push a committed change and open its pull requests in a 360ERP Odoo repository — especially the usual pair, e.g. "create a PR to 18.0 and to 18.0-staging", "PR to 20.0 and staging", "push to the open PR and open a new staging PR", optionally with "squash merge when CI passes". One script run pushes the feature branch, opens or reuses its PR, picks or creates the staging branch, cherry-picks (resolving the expected manifest-version conflict), opens the staging PR and posts /run-tests and /check-security; a second script watches the CI run that /run-tests starts in the background, squash-merges the staging PR once everything passed and, when asked, the version PR too. Ends with a handoff for the consultant.
-version: 1.4.0
+version: 1.4.1
 ---
 
 # Ship to `<version>` and `<version>-staging`
@@ -90,9 +90,8 @@ those skills stay the reference for each rule.
 
    In a 360-work workspace, run `360-work lane set watching --summary "CI on
    <PRs>"` right after starting the watcher, and `lane set ready` (or
-   `merged`, or `failed` with the reason) when it reports. While a lane is
-   `watching`, its herdr pane stays "working" although this turn has ended,
-   and the final state notifies the user.
+   `merged`, or `failed` with the reason) when it reports: the final state
+   notifies the user.
 
 ## When it stops
 
